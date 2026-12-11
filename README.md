@@ -76,7 +76,7 @@ VITE_API_URL=http://localhost:5000/api/medicines
 3. Set `VITE_API_URL` in the Vercel project to the backend URL ending in `/api/medicines`, for example `https://your-backend.example/api/medicines`, then redeploy the frontend.
 4. Set `GEMINI_API_KEY` on the backend host. Set `FRONTEND_ORIGINS` there to the exact Vercel site origin (for example `https://your-app.vercel.app`). Multiple origins can be comma-separated. Keep `http://localhost:5173` in the list if you also use the local frontend.
 
-The backend allows `http://localhost:5173` by default. `FRONTEND_ORIGINS` configures the allowed browser origins; it does not set the backend URL used by the frontend.
+The backend allows `http://localhost:5173` and `https://frontend-znil.vercel.app` by default. `FRONTEND_ORIGINS` adds comma-separated browser origins; use origins only (no path), for example `https://your-custom-domain.com`. It does not set the backend URL used by the frontend.
 
 ## API
 

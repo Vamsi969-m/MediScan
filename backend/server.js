@@ -5,17 +5,20 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 const medicineRoutes = require("./routes/medicineRoutes");
 
 const app = express();
-const allowedOrigins = (
-  process.env.FRONTEND_ORIGINS || "http://localhost:5173"
-)
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = new Set(
+  [
+    "http://localhost:5173",
+    "https://frontend-znil.vercel.app",
+    ...(process.env.FRONTEND_ORIGINS || "").split(",")
+  ]
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+);
 
 // Middleware
 app.use(cors({
   origin: (origin, callback) => {
-    callback(null, !origin || allowedOrigins.includes(origin));
+    callback(null, !origin || allowedOrigins.has(origin));
   },
   methods: ["GET", "POST"],
   credentials: true
