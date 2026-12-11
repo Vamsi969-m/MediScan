@@ -1,8 +1,15 @@
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api/medicines"
+  import.meta.env.VITE_API_URL?.trim() ||
+  (import.meta.env.DEV ? "http://localhost:5000/api/medicines" : "")
 ).replace(/\/+$/, "");
 
 export const analyzeMedicine = async (images) => {
+  if (!API_URL) {
+    throw new Error(
+      "VITE_API_URL is not configured. Set it to the deployed backend API base URL."
+    );
+  }
+
   const formData = new FormData();
 
   images.forEach((image) => {

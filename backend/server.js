@@ -5,10 +5,18 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 const medicineRoutes = require("./routes/medicineRoutes");
 
 const app = express();
+const allowedOrigins = (
+  process.env.FRONTEND_ORIGINS || "http://localhost:5173"
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 // Middleware
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: (origin, callback) => {
+    callback(null, !origin || allowedOrigins.includes(origin));
+  },
   methods: ["GET", "POST"],
   credentials: true
 }));
